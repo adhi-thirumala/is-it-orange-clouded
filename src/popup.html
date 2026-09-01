@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Is It Orange-Clouded?</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Is It Orange-Clouded?</h1>
+      <p id="hostname" class="muted"></p>
+    </header>
+    <main>
+      <div id="status" class="status status-unknown">Checking…</div>
+      <ul id="addresses" class="addresses"></ul>
+      <p id="detail" class="muted"></p>
+    </main>
+    <footer>
+      <button id="recheck" type="button">Re-check</button>
+      <span id="version" class="muted"></span>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
