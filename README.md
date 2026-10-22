@@ -1,27 +1,12 @@
 # Is It Orange-Clouded?
 
-Browser extension (Chrome + Firefox) that checks whether the current page is served through Cloudflare.
+Browser extension (Chrome + Firefox) that checks if the current website is "orange-clouded". Done by checking if the A/AAAA (ipv4 vs ipv6) addresses that the current domain name resolves to are within the published Cloudflare IP ranges. Embeds the ranges in at build time.
 
-**Definition:** the current tab's hostname resolves to an IP address inside the Cloudflare IP ranges published at [`https://api.cloudflare.com/client/v4/ips`](https://api.cloudflare.com/client/v4/ips) — i.e. "orange-clouded" proxied DNS.
+This project has no affiliation with Cloudflare.
 
-## How it works
 
-1. The popup reads the active tab's URL (`activeTab` permission) and extracts the hostname.
-2. The background script resolves the hostname to its A and AAAA records via DNS-over-HTTPS (Cloudflare resolver, Google fallback).
-3. Every returned address is matched against Cloudflare's published IPv4/IPv6 CIDR ranges, which are **embedded into the extension at build time**.
-4. The popup shows the verdict plus a per-address breakdown.
 
-## Layout
-
-| Path | Purpose |
-| --- | --- |
-| `shared/` | Browser-agnostic detection code: IP parsing + CIDR matching, DoH resolver, detector, minimal `chrome` API shim |
-| `src/` | Extension entrypoints (background, popup) and popup UI |
-| `scripts/` | Build pipeline, manifest builders, icon generator |
-| `data/cloudflare-ips.json` | Committed snapshot of Cloudflare ranges; refreshed at build time |
-
-Both browsers load the same bundled shared code; only the generated `manifest.json` differs (Chrome service worker vs Firefox event page).
-
+# agent slop below on how to build
 ## Building
 
 ```sh
