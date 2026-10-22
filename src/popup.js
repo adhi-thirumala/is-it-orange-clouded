@@ -44,11 +44,6 @@ function render(result) {
     detailEl.textContent = result.error;
   } else if (result && result.addresses && result.addresses.length > 0) {
     const matched = result.addresses.filter((record) => record.cloudflare).length;
-    detailEl.textContent =
-      `Resolved via ${result.resolver} DNS. ${matched} of ${result.addresses.length} ` +
-      "address(es) match Cloudflare's published ranges.";
-  } else {
-    detailEl.textContent = '';
   }
 }
 
