@@ -5,7 +5,7 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     name: "Is It Orange-Clouded?",
     description:
-      "Checks whether the current page is served through Cloudflare by resolving its hostname and matching it against Cloudflare's published IP ranges.",
+      "Checks if the current page is behind Cloudflare's reverse proxy by matching resolved IP records against Cloudflare's ranges.",
     permissions: ["activeTab"],
     ...(browser === "firefox" && {
       browser_specific_settings: {
