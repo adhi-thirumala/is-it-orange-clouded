@@ -1,4 +1,3 @@
 node_modules/
-build/
-dist/
-shared/generated/
+.output/
+.wxt/

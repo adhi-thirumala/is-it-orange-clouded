@@ -5,12 +5,18 @@
   "type": "module",
   "description": "Browser extension that checks whether the current page is served through Cloudflare by resolving its hostname and matching it against Cloudflare's published IP ranges.",
   "scripts": {
-    "build": "bun run scripts/build.mjs",
-    "refresh-ips": "bun run scripts/fetch-ips.mjs",
-    "lint:firefox": "bunx web-ext lint --source-dir build/firefox"
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "refresh-ips": "bun scripts/fetch-ips.ts",
+    "build": "bun refresh-ips && wxt zip && wxt zip -b firefox",
+    "build:chrome": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "check": "tsc --noEmit",
+    "postinstall": "wxt prepare"
   },
   "devDependencies": {
-    "fflate": "^0.8.2",
-    "web-ext": "^8.0.0"
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2",
+    "wxt": "^0.21.5"
   }
 }

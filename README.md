@@ -9,37 +9,33 @@ This project has no affiliation with Cloudflare.
 # agent slop below on how to build
 ## Building
 
+Built with [WXT](https://wxt.dev); plain TypeScript, no runtime dependencies. Popup-only (no background script).
+
 ```sh
 bun install
-bun run build
+bun run build            # refresh IP ranges, then zip both browsers
+bun run build:chrome     # unpacked → .output/chrome-mv3
+bun run build:firefox    # unpacked → .output/firefox-mv3
+bun run dev              # live-reload dev browser (dev:firefox for Firefox)
 ```
 
-Produces:
+`bun run build` produces `.output/is-it-orange-clouded-{chrome,firefox}-v<version>.zip` plus `is-it-orange-clouded-<version>-sources.zip` for AMO review.
 
-- `dist/is-it-orange-clouded-chrome-v<version>.zip`
-- `dist/is-it-orange-clouded-firefox-v<version>.xpi`
-
-plus unpacked directories under `build/chrome/` and `build/firefox/`.
-
-Refresh the embedded ranges without a full build:
-
-```sh
-bun run refresh-ips
-```
+Refresh `data/cloudflare-ips.json` alone with `bun run refresh-ips`.
 
 ## Loading manually
 
-- **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → `build/chrome`
-- **Firefox:** `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → `build/firefox/manifest.json`
+- **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`
+- **Firefox:** `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → `.output/firefox-mv3/manifest.json`
 
 ## Releases
 
 `.github/workflows/release.yml`:
 
-- push to `main`: builds, lints the Firefox build, uploads artifacts
-- tag `v*`: builds and publishes the `.zip` and `.xpi` to a GitHub Release with auto-generated notes
+- push to `main`: type-checks, builds, lints the Firefox build, uploads artifacts
+- tag `v*`: publishes both zips to a GitHub Release with auto-generated notes
 
-> **Note:** the `.xpi` is unsigned. Unsigned add-ons install only in Firefox Developer Edition / Nightly (with `xpinstall.signatures.required=false`) or as temporary add-ons. For a permanently installable build, sign it on [addons.mozilla.org](https://addons.mozilla.org). The Chrome build is loaded unpacked or distributed via the Chrome Web Store.
+> **Note:** the Firefox zip is unsigned. Unsigned add-ons install only in Firefox Developer Edition / Nightly (with `xpinstall.signatures.required=false`) or as temporary add-ons. For a permanently installable build, sign it on [addons.mozilla.org](https://addons.mozilla.org).
 
 ## Permissions
 

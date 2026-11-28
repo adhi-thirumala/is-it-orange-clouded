@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Is It Orange-Clouded?</title>
+    <style>
+      body { width: 320px; margin: 0; font: 13px/1.45 system-ui, sans-serif; color: #111827 }
+      header, main, footer { padding: 10px 16px }
+      header { border-bottom: 1px solid #e5e7eb }
+      footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e5e7eb }
+      h1 { margin: 0; font-size: 15px }
+      p { margin: 4px 0 0; color: #6b7280; word-break: break-all }
+      #status { padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; background: #f3f4f6 }
+      .cloudflare { background: #fef3e7 !important; color: #b45309 }
+      .not-cloudflare { background: #e9f9ef !important; color: #166534 }
+      ul { list-style: none; margin: 10px 0 0; padding: 0 }
+      li { display: flex; justify-content: space-between; padding: 6px 0; font-family: ui-monospace, monospace; word-break: break-all }
+      li + li { border-top: 1px solid #e5e7eb }
+      li.cf::after { content: "Cloudflare"; background: #f6821f; color: #fff }
+      li::after { content: "Not Cloudflare"; font: 600 11px system-ui; padding: 2px 8px; border-radius: 9px; background: #e5e7eb; white-space: nowrap }
+      button { background: #f6821f; color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer }
+    </style>
+  </head>
+  <body>
+    <header><h1>Is It Orange-Clouded?</h1><p id="host"></p></header>
+    <main><div id="status"></div><ul id="list"></ul><p id="detail"></p></main>
+    <footer><button id="recheck">Re-check</button><p id="version"></p></footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
