@@ -40,7 +40,7 @@ Refresh `data/cloudflare-ips.json` alone with `bun run refresh-ips`.
 ## Permissions
 
 - `activeTab` — read the current tab's URL only while the popup is open. No browsing history, no background tab scanning.
-- Host permissions for `cloudflare-dns.com` and `dns.google` — DNS-over-HTTPS lookups only.
+- No host permissions: the DNS-over-HTTPS resolvers (`cloudflare-dns.com`, fallback `dns.google`) send `Access-Control-Allow-Origin: *`, so the popup can query them with plain CORS fetches.
 
 ## License
 

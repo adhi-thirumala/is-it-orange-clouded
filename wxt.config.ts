@@ -7,7 +7,6 @@ export default defineConfig({
     description:
       "Checks whether the current page is served through Cloudflare by resolving its hostname and matching it against Cloudflare's published IP ranges.",
     permissions: ["activeTab"],
-    host_permissions: ["https://cloudflare-dns.com/*", "https://dns.google/*"],
     ...(browser === "firefox" && {
       browser_specific_settings: {
         gecko: {
