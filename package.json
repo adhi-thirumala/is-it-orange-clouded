@@ -1,6 +1,6 @@
 {
   "name": "is-it-orange-clouded",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Browser extension that checks whether the current page is served through Cloudflare by resolving its hostname and matching it against Cloudflare's published IP ranges.",

@@ -11,9 +11,12 @@ export default defineConfig({
       browser_specific_settings: {
         gecko: {
           id: "is-it-orange-clouded@example.com",
-          strict_min_version: "115.0",
+          // data_collection_permissions needs Firefox 140+
+          strict_min_version: "140.0",
           data_collection_permissions: { required: ["none"] }
-        }
+        },
+        // data_collection_permissions needs Firefox for Android 142+
+        gecko_android: { strict_min_version: "142.0" }
       }
     })
   }),

@@ -27,6 +27,7 @@ Refresh `data/cloudflare-ips.json` alone with `bun run refresh-ips`.
 
 - **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`
 - **Firefox:** `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → `.output/firefox-mv3/manifest.json`
+- **Firefox for Android (142+):** `bunx web-ext run -t firefox-android --source-dir .output/firefox-mv3 --android-device <id>` (USB debugging on), or install the AMO-signed build from the Add-ons menu
 
 ## Releases
 

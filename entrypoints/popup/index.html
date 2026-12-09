@@ -2,27 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Is It Orange-Clouded?</title>
     <style>
-      body { width: 320px; margin: 0; font: 13px/1.45 system-ui, sans-serif; color: #111827 }
-      header, main, footer { padding: 10px 16px }
-      header { border-bottom: 1px solid #e5e7eb }
-      footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e5e7eb }
+      :root {
+        --fg: #111827; --muted: #6b7280; --border: #e5e7eb; --bg: #fff; --surface: #f3f4f6;
+        --orange: #f6821f; --orange-bg: #fff4e8; --orange-fg: #b45309;
+        --green: #16a34a; --green-bg: #ecfdf3; --green-fg: #166534;
+        color-scheme: light dark
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fg: #f3f4f6; --muted: #9ca3af; --border: #374151; --bg: #111827; --surface: #1f2937;
+          --orange-bg: #3a230f; --orange-fg: #fdba74; --green-bg: #0d2a1a; --green-fg: #86efac
+        }
+      }
+      body { width: 340px; margin: 0; font: 13px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg) }
+      header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px }
+      header img { width: 28px; height: 28px; flex: none }
       h1 { margin: 0; font-size: 15px }
-      p { margin: 4px 0 0; color: #6b7280; word-break: break-all }
-      #status { padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; background: #f3f4f6 }
-      .cloudflare { background: #fef3e7 !important; color: #b45309 }
-      .not-cloudflare { background: #e9f9ef !important; color: #166534 }
-      ul { list-style: none; margin: 10px 0 0; padding: 0 }
-      li { display: flex; justify-content: space-between; padding: 6px 0; font-family: ui-monospace, monospace; word-break: break-all }
-      li + li { border-top: 1px solid #e5e7eb }
-      li.cf::after { content: "Cloudflare"; background: #f6821f; color: #fff }
-      li::after { content: "Not Cloudflare"; font: 600 11px system-ui; padding: 2px 8px; border-radius: 9px; background: #e5e7eb; white-space: nowrap }
-      button { background: #f6821f; color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer }
+      p { margin: 0 }
+      #host { color: var(--muted); word-break: break-all }
+      main { padding: 4px 16px 14px }
+      #status { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--muted); background: var(--surface) }
+      #status::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: currentColor }
+      #status.cloudflare { color: var(--orange-fg); background: var(--orange-bg) }
+      #status.cloudflare::before { background: var(--orange) }
+      #status.not-cloudflare { color: var(--green-fg); background: var(--green-bg) }
+      #status.not-cloudflare::before { background: var(--green) }
+      ul { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--border); border-radius: 12px }
+      ul:empty, #detail:empty { display: none }
+      li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; font: 12px ui-monospace, monospace; word-break: break-all }
+      li + li { border-top: 1px solid var(--border) }
+      li::after { content: "Not Cloudflare"; flex: none; font: 600 11px system-ui, sans-serif; padding: 2px 9px; border-radius: 999px; color: var(--muted); background: var(--surface); white-space: nowrap }
+      li.cf::after { content: "Cloudflare"; color: #fff; background: var(--orange) }
+      #detail { margin-top: 10px; color: var(--muted) }
+      footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 14px; border-top: 1px solid var(--border) }
+      button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--orange); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer }
+      button:hover { background: #e5731a }
+      #version { color: var(--muted); font-size: 12px }
+
+      /* Firefox for Android: full-screen page whose toolbar already shows the title */
+      .android body { width: auto; font-size: 16px }
+      .android h1 { display: none }
+      .android header { padding: 20px 20px 12px; gap: 14px }
+      .android header img { width: 36px; height: 36px }
+      .android #host { color: var(--fg); font-size: 18px; font-weight: 600 }
+      .android main { padding: 4px 20px 20px }
+      .android #status { padding: 20px; gap: 14px; border-radius: 16px; font-size: 20px }
+      .android #status::before { width: 14px; height: 14px }
+      .android ul { margin-top: 16px; border-radius: 16px }
+      .android li { padding: 14px 16px; font-size: 15px }
+      .android li::after { font-size: 13px; padding: 4px 12px }
+      .android footer { flex-direction: column; gap: 14px; padding: 0 20px 24px; border: 0 }
+      .android button { width: 100%; padding: 14px; border-radius: 12px; font-size: 16px }
     </style>
   </head>
   <body>
-    <header><h1>Is It Orange-Clouded?</h1><p id="host"></p></header>
+    <header>
+      <img src="/icon/48.png" alt="" />
+      <div><h1>Is It Orange-Clouded?</h1><p id="host"></p></div>
+    </header>
     <main><div id="status"></div><ul id="list"></ul><p id="detail"></p></main>
     <footer><button id="recheck">Re-check</button><p id="version"></p></footer>
     <script type="module" src="./main.ts"></script>

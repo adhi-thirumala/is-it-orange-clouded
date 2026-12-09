@@ -38,6 +38,7 @@ const run = async () => {
   }
 }
 
+browser.runtime.getPlatformInfo().then(({ os }) => document.documentElement.classList.toggle("android", os === "android"))
 $("version").textContent = `v${browser.runtime.getManifest().version}`
 $("recheck").onclick = run
 run()
