@@ -41,6 +41,8 @@
       button { font: 600 13px system-ui, sans-serif; color: #fff; background: var(--orange); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer }
       button:hover { background: #e5731a }
       #version { color: var(--muted); font-size: 12px }
+      #meta { display: flex; align-items: center; gap: 8px }
+      #source { color: var(--muted); font-size: 12px }
 
       /* Firefox for Android: full-screen page whose toolbar already shows the title */
       .android body { width: auto; font-size: 16px }
@@ -64,7 +66,7 @@
       <div><h1>Is It Orange-Clouded?</h1><p id="host"></p></div>
     </header>
     <main><div id="status"></div><ul id="list"></ul><p id="detail"></p></main>
-    <footer><button id="recheck">Re-check</button><p id="version"></p></footer>
+    <footer><button id="recheck">Re-check</button><div id="meta"><a id="source" href="https://github.com/adhi-thirumala/is-it-orange-clouded" target="_blank" rel="noreferrer">Source (AGPL-3.0)</a><p id="version"></p></div></footer>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
